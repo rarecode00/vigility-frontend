@@ -2,22 +2,20 @@
 
 A self-referential product analytics dashboard — every interaction a user makes with the dashboard (filter changes, chart clicks) is tracked and fed back into the visualizations in real time.
 
-**Live Demo:** _[Add your deployed URL here]_  
-**Frontend Repo:** _[Add GitHub URL]_  
-**Backend Repo:** _[Add GitHub URL]_
+**Live Demo:** https://vigility-frontend-sigma.vercel.app/
 
 ---
 
 ## Tech Stack
 
-| Layer     | Technology                                    |
-|-----------|-----------------------------------------------|
-| Frontend  | React 18, Vite, Chart.js, react-datepicker    |
-| Backend   | Node.js, Express.js                           |
-| ORM       | Prisma (schema-first, no raw SQL)             |
-| Database  | PostgreSQL                                    |
-| Auth      | JWT (jsonwebtoken) + bcryptjs                 |
-| Deploy    | Frontend → Vercel · Backend + DB → Render     |
+| Layer    | Technology                                 |
+| -------- | ------------------------------------------ |
+| Frontend | React 18, Vite, Chart.js, react-datepicker |
+| Backend  | Node.js, Express.js                        |
+| ORM      | Prisma (schema-first, no raw SQL)          |
+| Database | PostgreSQL                                 |
+| Auth     | JWT (jsonwebtoken) + bcryptjs              |
+| Deploy   | Frontend → Vercel · Backend + DB → Render  |
 
 ---
 
@@ -49,29 +47,12 @@ cd vigility-dashboard
 
 ### 2. Backend
 
-```bash
-cd backend
-npm install
-cp .env.example .env
-# Edit .env — set DATABASE_URL and JWT_SECRET
-npx prisma db push   # Creates all tables from schema.prisma (no SQL needed)
-npm run seed         # Populate database with dummy data
-npm run dev          # Start dev server on http://localhost:5000
-```
-
-**`.env` values:**
-
-```env
-PORT=5000
-DATABASE_URL=postgres://postgres:yourpassword@localhost:5432/vigility_db
-JWT_SECRET=some_long_random_secret
-FRONTEND_URL=http://localhost:5173
-```
-
 > **Note:** Create the PostgreSQL database first:
+>
 > ```sql
 > CREATE DATABASE vigility_db;
 > ```
+>
 > Then `npx prisma db push` reads `prisma/schema.prisma` and creates all tables automatically — no SQL needed.
 
 ### 3. Frontend
@@ -100,17 +81,18 @@ npm run seed
 ```
 
 This will:
+
 1. Clear all existing `feature_clicks` and `users` data.
 2. Insert 10 dummy users across different age groups and genders.
 3. Insert 300 feature click events with randomised timestamps spread over the past 90 days, weighted so `date_filter` and `gender_filter` appear most frequently (realistic usage distribution).
 
 **Test credentials after seeding:**
 
-| Username  | Password     | Age | Gender |
-|-----------|--------------|-----|--------|
-| alice     | password123  | 25  | Female |
-| bob       | password123  | 34  | Male   |
-| charlie   | password123  | 42  | Male   |
+| Username | Password    | Age | Gender |
+| -------- | ----------- | --- | ------ |
+| alice    | password123 | 25  | Female |
+| bob      | password123 | 34  | Male   |
+| charlie  | password123 | 42  | Male   |
 
 ---
 
@@ -118,23 +100,23 @@ This will:
 
 All protected routes require `Authorization: Bearer <token>` header.
 
-| Method | Endpoint         | Auth | Description                                  |
-|--------|-----------------|------|----------------------------------------------|
-| POST   | /api/register   | No   | Register a new user                          |
-| POST   | /api/login      | No   | Login, returns JWT                           |
-| POST   | /api/track      | Yes  | Record a feature interaction                 |
-| GET    | /api/analytics  | Yes  | Fetch aggregated chart data with filters     |
-| GET    | /api/health     | No   | Health check                                 |
+| Method | Endpoint       | Auth | Description                              |
+| ------ | -------------- | ---- | ---------------------------------------- |
+| POST   | /api/register  | No   | Register a new user                      |
+| POST   | /api/login     | No   | Login, returns JWT                       |
+| POST   | /api/track     | Yes  | Record a feature interaction             |
+| GET    | /api/analytics | Yes  | Fetch aggregated chart data with filters |
+| GET    | /api/health    | No   | Health check                             |
 
 ### `GET /api/analytics` query params
 
-| Param       | Values                        | Description                          |
-|-------------|-------------------------------|--------------------------------------|
-| start_date  | `YYYY-MM-DD`                  | Filter clicks from this date         |
-| end_date    | `YYYY-MM-DD`                  | Filter clicks up to this date        |
-| age_group   | `<18` · `18-40` · `>40` · `All` | Filter by user age group           |
-| gender      | `Male` · `Female` · `Other` · `All` | Filter by user gender         |
-| feature     | any feature_name string       | Scope line chart to one feature      |
+| Param      | Values                              | Description                     |
+| ---------- | ----------------------------------- | ------------------------------- |
+| start_date | `YYYY-MM-DD`                        | Filter clicks from this date    |
+| end_date   | `YYYY-MM-DD`                        | Filter clicks up to this date   |
+| age_group  | `<18` · `18-40` · `>40` · `All`     | Filter by user age group        |
+| gender     | `Male` · `Female` · `Other` · `All` | Filter by user gender           |
+| feature    | any feature_name string             | Scope line chart to one feature |
 
 ---
 
@@ -205,5 +187,4 @@ The core principle: the event ingestion path (write) and the analytics query pat
 
 ## Author
 
-**Krishna Sharma**  
-Software Developer · [LinkedIn](https://linkedin.com) · [GitHub](https://github.com)
+**Krishna Sharma**
